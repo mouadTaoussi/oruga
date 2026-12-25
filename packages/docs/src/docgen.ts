@@ -31,6 +31,7 @@ import {
 // Components to be ignored for creating docs
 const IGNORE_COMPONENTS = [
     "*/DropdownItem.vue",
+    "*/StatisticGroup.vue",
     "*/BreadcrumbItem.vue",
     "*/CarouselItem.vue",
     "*/SliderThumb.vue",

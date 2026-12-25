@@ -91,5 +91,5 @@ export type StatisticGroupProps = {
 // class props (will not be displayed in the docs)
 export type StatisticGroupClasses = Partial<{
     /** Class of the group element */
-    rootClass: ComponentClass;
+    groupClass: ComponentClass;
 }>;

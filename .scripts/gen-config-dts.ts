@@ -103,9 +103,9 @@ function generateConfigType(filePath: string): void {
                             prop.default &&
                             prop.default.includes("getDefault")
                         ) {
-                            let configPath = (
-                                prop.default.match(/"(.*?)"/) || [""]
-                            )[0];
+                            let configPath = (prop.default.match(/"(.*?)"/) || [
+                                "",
+                            ])[0];
                             configPath = configPath.substring(
                                 1,
                                 configPath.length - 1,
@@ -147,7 +147,8 @@ function generateConfigType(filePath: string): void {
                 name,
                 props: props.filter(
                     (item, idx, self) =>
-                        idx === self.findIndex((prop) => prop.name === item.name),
+                        idx ===
+                        self.findIndex((prop) => prop.name === item.name),
                 ),
             }));
         })

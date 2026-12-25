@@ -12,6 +12,7 @@ import type { StatisticProps } from "./props";
  * Displays a label and an emphasized value.
  * @displayName Statistic
  * @style _statistic.scss
+ * @requires ./StatisticGroup.vue
  */
 defineOptions({
     isOruga: true,

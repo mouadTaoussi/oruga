@@ -11,22 +11,21 @@ import type { StatisticGroupProps } from "./props";
 /**
  * Groups statistics in a flexible layout.
  * @displayName Statistic Group
- * @style _statistic-group.scss
+ * @style _statistic.scss
  */
 defineOptions({
     isOruga: true,
     name: "OStatisticGroup",
-    configField: "statisticGroup",
+    configField: "statistic",
 });
 
 const props = withDefaults(defineProps<StatisticGroupProps>(), {
     override: undefined,
-    direction: () => getDefault("statisticGroup.direction", "row"),
-    wrap: () => getDefault("statisticGroup.wrap", true),
-    alignItems: () => getDefault("statisticGroup.alignItems", "stretch"),
-    justifyContent: () =>
-        getDefault("statisticGroup.justifyContent", "flex-start"),
-    gap: () => getDefault("statisticGroup.gap", "1rem"),
+    direction: () => getDefault("statistic.direction", "row"),
+    wrap: () => getDefault("statistic.wrap", true),
+    alignItems: () => getDefault("statistic.alignItems", "stretch"),
+    justifyContent: () => getDefault("statistic.justifyContent", "flex-start"),
+    gap: () => getDefault("statistic.gap", "1rem"),
 });
 
 defineSlots<{
@@ -34,7 +33,7 @@ defineSlots<{
     default?(): void;
 }>();
 
-const rootClasses = defineClasses(["rootClass", "o-statistic-group"]);
+const rootClasses = defineClasses(["groupClass", "o-statistic-group"]);
 
 const rootStyle = computed<CSSProperties>(() => ({
     flexDirection: props.direction,

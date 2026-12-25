@@ -2721,9 +2721,6 @@ It replaces the label of a parent field as the name of the thumb.
                  * Class of the suffix element
                  */
                 suffixClass: ClassDefinition;
-            }>;
-        statisticGroup?: ComponentConfigBase &
-            Partial<{
                 /**
                  * Main axis direction for the statistic cards
                  */
@@ -2747,7 +2744,7 @@ It replaces the label of a parent field as the name of the thumb.
                 /**
                  * Class of the group element
                  */
-                rootClass: ClassDefinition;
+                groupClass: ClassDefinition;
             }>;
         steps?: ComponentConfigBase &
             Partial<{

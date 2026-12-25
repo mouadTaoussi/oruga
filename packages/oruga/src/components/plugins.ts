@@ -24,6 +24,7 @@ import Select from "./select";
 import Skeleton from "./skeleton";
 import Sidebar from "./sidebar";
 import Slider from "./slider";
+import Statistic from "./statistic";
 import Steps from "./steps";
 import Switch from "./switch";
 import Table from "./table";
@@ -62,6 +63,7 @@ export {
     Skeleton,
     Sidebar,
     Slider,
+    Statistic,
     Steps,
     Switch,
     Table,

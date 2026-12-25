@@ -33,6 +33,8 @@ declare module "vue" {
         OSkeleton: (typeof import("@oruga-ui/oruga-next"))["OSkeleton"];
         OSlider: (typeof import("@oruga-ui/oruga-next"))["OSlider"];
         OSliderTick: (typeof import("@oruga-ui/oruga-next"))["OSliderTick"];
+        OStatistic: (typeof import("@oruga-ui/oruga-next"))["OStatistic"];
+        OStatisticGroup: (typeof import("@oruga-ui/oruga-next"))["OStatisticGroup"];
         OStepItem: (typeof import("@oruga-ui/oruga-next"))["OStepItem"];
         OSteps: (typeof import("@oruga-ui/oruga-next"))["OSteps"];
         OSwitch: (typeof import("@oruga-ui/oruga-next"))["OSwitch"];

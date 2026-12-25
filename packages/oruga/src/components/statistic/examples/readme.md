@@ -1,0 +1,1 @@
+The **Statistic** component displays a label and an emphasized value. It supports prefixes, suffixes, icons, sizes, variants, and custom content slots. Use **StatisticGroup** to arrange multiple statistic cards with a configurable flex layout.

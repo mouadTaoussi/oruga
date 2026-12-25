@@ -1,0 +1,10 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`OStatistic tests > render correctly 1`] = `
+"<dl data-oruga="statistic" class="o-statistic">
+  <dt class="o-statistic__label">Downloads</dt>
+  <dd class="o-statistic__value">
+    <!--v-if--><span class="o-statistic__prefix">$</span>1234<span class="o-statistic__suffix">+</span>
+  </dd>
+</dl>"
+`;

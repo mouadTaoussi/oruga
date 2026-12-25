@@ -2671,6 +2671,84 @@ It replaces the label of a parent field as the name of the thumb.
                  */
                 tickLabelClass: ClassDefinition;
             }>;
+        statistic?: ComponentConfigBase &
+            Partial<{
+                /**
+                 * Icon pack to use
+                 */
+                iconPack: string;
+                /**
+                 * Icon size
+                 */
+                iconSize: string;
+                /**
+                 * Color variant of the statistic
+                 */
+                variant: string;
+                /**
+                 * Size of the statistic
+                 */
+                size: string;
+                /**
+                 * Class of the root element
+                 */
+                rootClass: ClassDefinition;
+                /**
+                 * Class of the root element with size
+                 */
+                sizeClass: ClassDefinition;
+                /**
+                 * Class of the root element with variant
+                 */
+                variantClass: ClassDefinition;
+                /**
+                 * Class of the label element
+                 */
+                labelClass: ClassDefinition;
+                /**
+                 * Class of the icon element
+                 */
+                iconClass: ClassDefinition;
+                /**
+                 * Class of the value element
+                 */
+                valueClass: ClassDefinition;
+                /**
+                 * Class of the prefix element
+                 */
+                prefixClass: ClassDefinition;
+                /**
+                 * Class of the suffix element
+                 */
+                suffixClass: ClassDefinition;
+            }>;
+        statisticGroup?: ComponentConfigBase &
+            Partial<{
+                /**
+                 * Main axis direction for the statistic cards
+                 */
+                direction: "column-reverse" | "column" | "row-reverse" | "row";
+                /**
+                 * Whether cards wrap onto additional lines
+                 */
+                wrap: "wrap-reverse" | boolean;
+                /**
+                 * Alignment of cards on the cross axis
+                 */
+                alignItems: "baseline" | "center" | "flex-end" | "flex-start" | "stretch";
+                /**
+                 * Alignment of cards on the main axis
+                 */
+                justifyContent: "center" | "flex-end" | "flex-start" | "space-around" | "space-between" | "space-evenly";
+                /**
+                 * Space between statistic cards
+                 */
+                gap: number | string;
+                /**
+                 * Class of the group element
+                 */
+                rootClass: ClassDefinition;
+            }>;
         steps?: ComponentConfigBase &
             Partial<{
                 /**

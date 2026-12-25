@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`OStatisticGroup tests > render correctly 1`] = `
+"<div data-oruga="statistic-group" class="o-statistic-group" style="flex-flow: wrap; align-items: stretch; justify-content: flex-start; gap: 1rem;">
+  <div class="statistic-card">Revenue</div>
+</div>"
+`;

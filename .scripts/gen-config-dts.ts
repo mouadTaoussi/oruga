@@ -34,8 +34,8 @@ function generateConfigType(filePath: string): void {
     console.log(`Processing components...`);
 
     const components = component_folders
-        .map((folder) => {
-            const name = folder.toLowerCase();
+        .flatMap((folder) => {
+            const defaultName = folder.toLowerCase();
             const folderPath = path.resolve(
                 __dirname,
                 componentDirectory,
@@ -44,99 +44,112 @@ function generateConfigType(filePath: string): void {
 
             // get all vue components in a component folder
             const folderComponents = getComponents(folderPath);
+            const configProps = new Map<
+                string,
+                (PropertyMeta & { deprecated?: string })[]
+            >();
 
-            // get all configurable props from all components in folder
-            const props = folderComponents
-                .flatMap((comp) => {
-                    const file = comp + ".vue";
-                    const componentPath = path.resolve(
-                        __dirname,
-                        componentDirectory,
-                        folder,
-                        file,
-                    );
-                    const meta = checker.getComponentMeta(componentPath);
-
-                    if (!meta.props.length) {
-                        console.warn(
-                            `Failure parsing component '${name}': no properties found.`,
-                        );
-                        console.log("Recreating vue-component-meta checker...");
-                    }
-
-                    return meta.props
-                        .filter((prop) => {
-                            // filter only class props and configurable props
-                            if (prop.name.includes("Class")) return true;
-                            if (prop.default?.includes("getDefault")) {
-                                const path = (prop.default.match(/"(.*?)"/) || [
-                                    "",
-                                ])[0];
-                                return path.includes(".");
-                            }
-                            return false;
-                        })
-                        .map((prop: PropertyMeta & { deprecated?: string }) => {
-                            // remove undefined because we wrap the object with partial
-                            if (prop.type.includes("| undefined"))
-                                prop.type = prop.type.replace(
-                                    " | undefined",
-                                    "",
-                                );
-
-                            // change type for class props
-                            if (prop.type === "ComponentClass")
-                                prop.type = "ClassDefinition";
-                            // override specific types
-                            else prop.type = anonymiseTypes(prop.type);
-
-                            // change type for sub dependend components
-                            if (prop.name.includes("Attrs")) {
-                                prop.type = "Record<string, any>";
-                                return prop;
-                            }
-
-                            // change property name based on config path
-                            if (
-                                prop.default &&
-                                prop.default?.includes("getDefault")
-                            ) {
-                                let name = (prop.default.match(/"(.*?)"/) || [
-                                    "",
-                                ])[0];
-                                name = name.substring(1, name.length - 1);
-                                const split = name.split(".");
-                                name = split.length == 2 ? split[1] : split[0];
-                                if (prop.name !== name) prop.name = name;
-                            }
-
-                            // sort union types
-                            if (
-                                prop.type.includes(" | ") &&
-                                !prop.type.includes("(") &&
-                                !prop.type.includes("[")
-                            )
-                                prop.type = prop.type
-                                    .split(" | ")
-                                    .sort((a, b) => a.localeCompare(b))
-                                    .join(" | ");
-
-                            // set deprecated text if available
-                            prop.deprecated = prop.tags
-                                ?.filter((tag) => tag.name === "deprecated")
-                                .map((tag) => tag.text)
-                                .join("");
-
-                            return prop;
-                        });
-                })
-                // filter duplicates
-                .filter(
-                    (item, idx, self) =>
-                        idx === self.findIndex((p) => p.name === item.name),
+            for (const comp of folderComponents) {
+                const componentPath = path.resolve(
+                    __dirname,
+                    componentDirectory,
+                    folder,
+                    comp + ".vue",
                 );
+                const source = fs.readFileSync(componentPath, "utf8");
+                const name =
+                    source.match(/configField:\s*["']([^"']+)["']/)?.[1] ??
+                    defaultName;
+                const meta = checker.getComponentMeta(componentPath);
 
-            return { name, props };
+                if (!meta.props.length) {
+                    console.warn(
+                        `Failure parsing component '${name}': no properties found.`,
+                    );
+                    console.log("Recreating vue-component-meta checker...");
+                }
+
+                const props = meta.props
+                    .filter((prop) => {
+                        // filter only class props and configurable props
+                        if (prop.name.includes("Class")) return true;
+                        if (prop.default?.includes("getDefault")) {
+                            const path = (prop.default.match(/"(.*?)"/) || [
+                                "",
+                            ])[0];
+                            return path.includes(".");
+                        }
+                        return false;
+                    })
+                    .map((prop: PropertyMeta & { deprecated?: string }) => {
+                        // remove undefined because we wrap the object with partial
+                        if (prop.type.includes("| undefined"))
+                            prop.type = prop.type.replace(" | undefined", "");
+
+                        // change type for class props
+                        if (prop.type === "ComponentClass")
+                            prop.type = "ClassDefinition";
+                        // override specific types
+                        else prop.type = anonymiseTypes(prop.type);
+
+                        // change type for sub dependend components
+                        if (prop.name.includes("Attrs")) {
+                            prop.type = "Record<string, any>";
+                            return prop;
+                        }
+
+                        // change property name based on config path
+                        if (
+                            prop.default &&
+                            prop.default.includes("getDefault")
+                        ) {
+                            let configPath = (
+                                prop.default.match(/"(.*?)"/) || [""]
+                            )[0];
+                            configPath = configPath.substring(
+                                1,
+                                configPath.length - 1,
+                            );
+                            const split = configPath.split(".");
+                            configPath =
+                                split.length == 2 ? split[1] : split[0];
+                            if (prop.name !== configPath)
+                                prop.name = configPath;
+                        }
+
+                        // sort union types
+                        if (
+                            prop.type.includes(" | ") &&
+                            !prop.type.includes("(") &&
+                            !prop.type.includes("[")
+                        )
+                            prop.type = prop.type
+                                .split(" | ")
+                                .sort((a, b) => a.localeCompare(b))
+                                .join(" | ");
+
+                        // set deprecated text if available
+                        prop.deprecated = prop.tags
+                            ?.filter((tag) => tag.name === "deprecated")
+                            .map((tag) => tag.text)
+                            .join("");
+
+                        return prop;
+                    });
+
+                configProps.set(name, [
+                    ...(configProps.get(name) ?? []),
+                    ...props,
+                ]);
+            }
+
+            return Array.from(configProps, ([name, props]) => ({
+                name,
+                props: props.filter(
+                    (item, idx, self) =>
+                        idx === self.findIndex((prop) => prop.name === item.name),
+                ),
+            }));
         })
         // sort components by name
         .sort((a, b) => a.name.localeCompare(b.name));
@@ -156,7 +169,7 @@ declare module "./index" {
     interface OrugaConfig {
         ${components.map(
             ({ name, props }) =>
-                `${name.toLowerCase()}?: ComponentConfigBase &
+                `${name}?: ComponentConfigBase &
             Partial<{${props
                 .map(
                     (prop) => `

@@ -24,6 +24,7 @@ export * from "./select";
 export * from "./skeleton";
 export * from "./sidebar";
 export * from "./slider";
+export * from "./statistic";
 export * from "./steps";
 export * from "./switch";
 export * from "./table";
